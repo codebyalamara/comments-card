@@ -114,9 +114,18 @@ function onPostSubmit(eve) {
     eve.preventDefault()
 
     let POST_OBJ = {
-        name: titleControl.value,
-        email: emailControl.value,
-        body: bodyControl.value
+        name: titleControl.value.trim(),
+        email: emailControl.value.trim(),
+        body: bodyControl.value.trim()
+    }
+
+    if (
+        POST_OBJ.name === '' ||
+        POST_OBJ.email === '' ||
+        POST_OBJ.body === ''
+    ) {
+        snackbar('All fields are required !!!', 'error')
+        return
     }
 
     spinner.classList.remove('d-none')
@@ -224,9 +233,18 @@ function onEdit(ele) {
 function onUpdatePost() {
 
     let UPDATE_OBJ = {
-        name: titleControl.value,
-        email: emailControl.value,
-        body: bodyControl.value
+        name: titleControl.value.trim(),
+        email: emailControl.value.trim(),
+        body: bodyControl.value.trim()
+    }
+
+    if (
+        UPDATE_OBJ.name === '' ||
+        UPDATE_OBJ.email === '' ||
+        UPDATE_OBJ.body === ''
+    ) {
+        snackbar('All fields are required !!!', 'error')
+        return
     }
 
     spinner.classList.remove('d-none')
