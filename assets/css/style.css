@@ -53,3 +53,9 @@ body{
     align-items: center;
     z-index: 9999;
 }
+
+.card-header h3{
+    text-overflow:ellipsis; 
+    overflow:hidden;
+    text-wrap:nowrap;
+}
